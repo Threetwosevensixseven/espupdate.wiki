@@ -1,6 +1,6 @@
 ## Error Messages
 
-`.espupdate` can return a variety of [BASIC error reports](http://www.worldofspectrum.org/ZXBasicManual/zxmanappb.html). This table explains what they mean, and gives suggestions about resolving the problem:
+`.espupdate` can return a variety of [BASIC error reports](http://www.worldofspectrum.org/ZXBasicManual/zxmanappb.html). This table explains what they mean, and gives some suggestions about resolving the problem:
 
 | Error Report | Meaning | Suggestions/Notes |
 |:-----------|:----------- |:--------------- |
@@ -32,26 +32,25 @@
 
 ## Error Codes
 
-The ESP ROM and updater stub uses error codes to signal problems to `.espupdate`. This table gives more information:
+The ESP ROM and updater stub uses error codes to signal problems to `.espupdate`. This table explains what they mean, and gives some suggestions about resolving the problem:
+
 | Error Code | Meaning | Suggestions/Notes |
 |:-----------|:----------- |:--------------- |
-| 0x05 | Received message is invalid | |
-| 0x06 | Failed to act on received message | |
-| 0x07 | Invalid CRC in message | |
-| 0x08 | flash write error | |
-| 0x09 | flash read error | |
-| 0x0A | flash read length error | |
-| 0x0B | Deflate error | |
-| 0xC0 | Bad data length | |
-| 0xC1 | Bad data checksum | |
-| 0xC2 | Bad block size | |
-| 0xC3 | Invalid command | |
-| 0xC4 | Failed SPI operation | |
-| 0xC5 | Failed SPI unlock | |
-| 0xC6 | Not in FLASH mode | |
-| 0xC7 | Inflate error | |
-| 0xC8 | Not enough data | |
-| 0xC9 | Too much data | |
-| 0xFF | Command not implemented | |
-
-
+| **0x05** | Received message is invalid | |
+| **0x06** | Failed to act on received message | |
+| **0x07** | Invalid CRC in message | |
+| **0x08** | Flash write error | |
+| **0x09** | Flash read error | |
+| **0x0A** | Flash read length error | |
+| **0x0B** | Deflate error | |
+| **0xC0** | Bad data length | |
+| **0xC1** | Bad data checksum | |
+| **0xC2** | Bad block size | |
+| **0xC3** | Invalid command | |
+| **0xC4** | Failed SPI operation | |
+| **0xC5** | Failed SPI unlock | |
+| **0xC6** | Not in FLASH mode | |
+| **0xC7** | Inflate error | |
+| **0xC8** | Not enough data | |
+| **0xC9** | Too much data | |
+| **0xFF** | Command not implemented | |
