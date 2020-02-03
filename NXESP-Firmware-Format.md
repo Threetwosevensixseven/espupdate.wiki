@@ -72,7 +72,7 @@ The Header Section consists of a **Fixed Header Section** followed by a **Variab
 
 | Field Name | No of Bytes | Status | Data Type | Value/Notes |
 |:-----------|:-----------:|:------:|:--------- |:----------- |
-| MagicID | 5 | Mandatory | Unterminated ASCII string | `NXESP` |
+| MagicID | 5 | Mandatory | Unterminated ASCII string | Always `NXESP` |
 | VariableHeaderLen | 2 | Mandatory | Unsigned Int16, little-endian | Length of Variable Header Section |
 
 #### Variable Header Section
