@@ -11,7 +11,11 @@ Sometimes, firmwares are available in multiple files, each of which are loaded t
 
 At other times, a factory firmware is uploaded to the entire ESP flash memory, starting at address `0x00000000`. For the [ESP-01](https://en.wikipedia.org/wiki/ESP8266) modules supported by the Next and `.espupdate`, factory firmware files are always exactly 1MB in size.
 
-`.espupdate`, however, compresses the factory firmware until it is around half the size, and appends a custom NXESP header. In the rest of this document, we will refer to these as NXESP files.
+`.espupdate`, however, compresses the factory firmware until it is around half the size, and appends a custom NXESP header. It does this to ease the burden of zlib decompression from the Next, and other retro computers. Other accommodations are also made, for example the header also containts progress percentage messages, to avoid the need for 32 bit division in the client.
+
+In the rest of this document, we will refer to these as NXESP files.
+
+
 
 ## Creating an NXESP file from a Factory Firmware File
 A custom tool, `PackageFW.exe`, is provided to turn a factory firmware file into a an NXESP file. Currently the tool only runs on 32-bit and 64-bit versions of Windows, with the [.NET Framework 4.7.2](https://dotnet.microsoft.com/download/dotnet-framework/net472) installed. For linux and MacOS users, an alternative tool will be provided later.
