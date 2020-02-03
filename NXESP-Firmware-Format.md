@@ -61,3 +61,29 @@ The path and filename only needs to be enclosed in double quotes if it contains 
 If successful, the screen should look something like this:
 
 ![Successful Update](https://github.com/Threetwosevensixseven/espupdate/raw/master/docs/images/successful-update.png)
+
+## NXESP File Format Specification
+An NXESP file consists of exactly one **Header Section**, immediately followed by one or more **Block Section**s, immediately followed by exactly one **Data Section**.
+
+### Header Section
+The Header Section consists of a **Fixed Header Section** followed by a **Variable Header Section**.
+
+#### Fixed Header Section
+
+| Field Name | No of Bytes | Status | Data Type | Value/Notes |
+|:-----------|:-----------:|:------:|:--------- |:----------- |
+| MagicID | 5 | Mandatory | Unterminated ASCII string | `NXESP` |
+| VariableHeaderLen | 2 | Mandatory | Unsigned Int16, little-endian | Length of Variable Header Section |
+
+#### Variable Header Section
+
+| Field Name | No of Bytes | Status | Data Type | Value/Notes |
+|:-----------|:-----------:|:------:|:--------- |:----------- |
+| VersionLen | 1 | Mandatory | Unsigned Int8 | Length of Version field |
+| Version | 0..10 | Optional| Unterminated ASCII string | e.g. `3.3.0.1` |
+
+### Block Section
+
+### Data Section
+
+
