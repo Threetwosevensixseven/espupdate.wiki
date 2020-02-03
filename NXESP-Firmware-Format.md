@@ -72,21 +72,33 @@ The Header Section consists of a **Fixed Header Section** followed by a **Variab
 
 | Field Name | No of Bytes | Status | Data Type | Value/Notes |
 |:-----------|:-----------:|:------:|:--------- |:----------- |
-| **MagicID** | 5 | Mandatory | Unterminated string, [Spectrum charset](https://en.wikipedia.org/wiki/ZX_Spectrum_character_set) | Always `NXESP` |
-| **VariableHeaderLen** | 2 | Mandatory | Unsigned Int16, little-endian | Length of **Variable Header Section** |
+| **MagicID** | 5 | Mandatory | Unterminated string, [Spectrum charset](https://en.wikipedia.org/wiki/ZX_Spectrum_character_set) | Always "`NXESP`" |
+| **VariableHeaderLen** | 2 | Mandatory | Unsigned Int16, little-endian | Length of **Variable Header Section**, e.g. `547` |
 
 #### Variable Header Section
 
 | Field Name | No of Bytes | Status | Data Type | Value/Notes |
 |:-----------|:-----------:|:------:|:--------- |:----------- |
 | **VersionLen** | 1 | Mandatory | Unsigned Int8 | Length of **Version** field (0..10 max) |
-| **Version** | **VersionLen** | Optional | Unterminated string, Spectrum charset | e.g. `3.3.0.1` |
+| **Version** | **VersionLen** | Optional | Unterminated string, Spectrum charset | e.g. "`3.3.0.1`" |
 | **FlashParams** | 2 | Mandatory | Unsigned Int16, big-endian | e.g. `0x0221` |
 | **MD5HashLen** | 1 | Mandatory |  Unsigned Int8 | Always `16` |
 | **MD5Hash** | **MD5HashLen** | Mandatory |  Byte[16] array | e.g. `\x03\x19\x2f\x51 \x2d\x08\xb1\x4b \xe0\x6b\x74\xf9 \x8e\x10\x9e\xe0` |
 | **DataBlockLen** | 2 | Mandatory |  Unsigned Int16, little-endian | Maximum of, and typically `16384` (16KB) |
+| **CompressedDataLen** | 4 | Mandatory |  Unsigned Int32, little-endian | Length of **Data Section**, e.g. `457535` |
+| **BlockSectionLen** | 1 | Mandatory |  Unsigned Int8 | Fixed length of every  **Block Section**, e.g. `18` |
+| **BlockSectionCount** | 2 | Mandatory |  Unsigned Int16, little-endian | The number of **Block Section**s, e.g. `28` |
+| **CompressedDataLenStrLen** | 1 | Mandatory |  Unsigned Int8 | The length of **CompressedDataLen** when represented as a decimal string, e.g. `6` |
+| **DataSectionLenStr** | **CompressedDataLenStrLen** | Mandatory |  Unterminated string, Spectrum charset | **CompressedDataLen** represented as a decimal string, e.g. "`457535`" |
 
 ### Block Section
+The 1MB uncompressed firmware is compressed into a size of **CompressedDataLen**. This is divided by **DataBlockLen** to give a number of data blocks (**BlockSectionCount**) necessary to upload the entire compressed firmware. There will be <**BlockSectionCount**> **Block Section**s, each in the following format, and each with the fixed length of **BlockSectionLen**.
+
+| Field Name | No of Bytes | Status | Data Type | Value/Notes |
+|:-----------|:-----------:|:------:|:--------- |:----------- |
+| **BlockSize** | 2 | Mandatory | Unsigned Int16, little-endian | The amount of compressed data in this chunk. For every **Block Section** except the last, this will be **DataBlockLen**. For the last **Block Section**, it can be any value between 1 and **Block Section**. |
+| **BlockOffsetStr** | 8 | Mandatory | Unterminated string, Spectrum charset | The address offset this **Block Section** will be written too, as a hex string, e.g. "`00000000`". This values increases by **DataBlockLen** for every **Block Section**. Used to display progress messages in `.espupdate`. |
+| **PercentageStr** | 8 | Mandatory | Null-terminated string, Spectrum charset | Cumulative **BlockOffsetStr** as a percentage of **CompressedDataLen**, formatted to 7 chars with spaces brackets. e.g. "` (4%)  `". Used to display progress messages in `.espupdate`. |
 
 ### Data Section
 
@@ -97,5 +109,5 @@ Strings will be displayed in `espupdate` using the [ZX Spectrum character set](h
 #### Flash Params
 **FlashParams** is a big-endian short integer constructed from the Flash Frequency, Flash Mode and Flash Size. For the ESP-01 these values are usually 26MHz, DIO and 32Mbits respectively, leading to a FlashParams value of `0x0221`. More information can be gleaned by reading the [`esptool.py`](https://github.com/Threetwosevensixseven/espupdate/blob/master/fw/ESP8266_FULL_V3.3_SPUGS/esptool.py) updater tool.
 
-**DataBlockLen**
+#### DataBlockLen
 `.espupdate` and [`esptool.py`](https://github.com/Threetwosevensixseven/espupdate/blob/master/fw/ESP8266_FULL_V3.3_SPUGS/esptool.py) update compressed data to the ESP flash in chunks. Due to the Z80 architecture and perhaps the ESP architecture, it is convenient to do this using a maximum chunk size of 16KB. `.espupdate` will support smaller sizes, but there is no good reason for doing so.         
