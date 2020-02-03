@@ -4,7 +4,6 @@
 
 | Error Report | Meaning | Suggestions/Notes |
 |:-----------|:----------- |:--------------- |
-Sorted
 | **4 Out of memory** | | |
 | **Arguments too long** | | |
 | **D BREAK - CONT repeats** | | |
