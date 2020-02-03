@@ -79,7 +79,7 @@ The Header Section consists of a **Fixed Header Section** followed by a **Variab
 
 | Field Name | No of Bytes | Status | Data Type | Value/Notes |
 |:-----------|:-----------:|:------:|:--------- |:----------- |
-| **VersionLen** | 1 | Mandatory | Unsigned Int8 | Length of **Version** field (0..10 max) |
+| **VersionLen** | 1 | Mandatory | Unsigned Int8 | Length of **Version** field (0..10 max), e.g. `7` |
 | **Version** | **VersionLen** | Optional | Unterminated string, Spectrum charset | e.g. "`3.3.0.1`" |
 | **FlashParams** | 2 | Mandatory | Unsigned Int16, big-endian | e.g. `0x0221` |
 | **MD5HashLen** | 1 | Mandatory |  Unsigned Int8 | Always `16` |
