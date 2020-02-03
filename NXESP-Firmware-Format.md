@@ -22,7 +22,7 @@ Download the four files [`PackageFW.exe`](https://github.com/Threetwosevensixsev
 PackageFW.exe path\to\factory_firmware.bin path\to\firmware\to\be\created.nxesp -f=0x0221 -v=<VersionNo> -b=16384
 ```
 
-Where the first argument is the 1MB factory firmware file, the second argument is the NXESP file you wish to create, and `<VersionNo>` is a version string such as `3.3.0.1'. Paths can be absolute, or relative to the current directory, and must be quoted if they contain spaces. For example:
+Where the first argument is the 1MB factory firmware file, the second argument is the NXESP file you wish to create, and `<VersionNo>` is a version string such as `3.3.0.1`. Paths can be absolute, or relative to the current directory, and must be quoted if they contain spaces. For example:
 
 ```
 PackageFW.exe "c:\My ESP\factory_3.3.0.1.bin" ..\FW\nxesp_3.3.0.1.nxesp -f=0x0221 -v=3.3.0.1 -b=16384
