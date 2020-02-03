@@ -4,29 +4,32 @@
 
 | Error Report | Meaning | Suggestions/Notes |
 |:-----------|:----------- |:--------------- |
-| **D BREAK - CONT repeats** | | |
+Sorted
 | **4 Out of memory** | | |
-| **Spectrum Next required** | | |
-| **NextZXOS required** | | |
 | **Arguments too long** | | |
-| **Invalid Arguments** | | |
-| **NextBASIC required** | | |
-| **Sync error or no ESP** | | |
-| **Unknown OUI error** | | |
+| **D BREAK - CONT repeats** | | |
+| **Error changing baud** | | |
+| **Error exiting write** | | |
+| **Error finalizing write** | | |
 | **Error reading dot cmd** | | |
+| **Error reading firmware** | | |
 | **Error uploading stub** | | |
+| **Error writing flash** | | |
 | **Failed to start stub** | | |
+| **Firmware is bad format** | | |
+| **Firmware missing** | | |
 | **Flash param error 1** | | |
 | **Flash param error 2** | | |
-| **Error reading firmware** | | |
-| **Firmware missing** | | |
-| **Not a firmware file** | | |
-| **Firmware is bad format** | | |
-| **Error changing baud** | | |
-| **Error writing flash** | | |
+| **Invalid Arguments** | | |
 | **MD5 hash failure** | | |
-| **Error finalizing write** | | |
-| **Error exiting write** | | |
+| **NextBASIC required** | | |
+| **NextZXOS required** | | |
+| **Not a firmware file** | | |
+| **Spectrum Next required** | | |
+| **Sync error or no ESP** | | |
+| **Unknown OUI error** | | |
+
+
 
 ## Error Codes
 
