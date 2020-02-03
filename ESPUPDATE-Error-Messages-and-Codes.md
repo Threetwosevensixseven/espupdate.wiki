@@ -43,15 +43,16 @@ The ESP ROM and updater stub uses error codes to signal problems to `.espupdate`
 | **0x09** | ESP ROM | Flash read error | |
 | **0x0A** | ESP ROM | Flash read length error | |
 | **0x0B** | ESP ROM | Deflate error | |
-| **0xC0** | Uploader stub | Bad data length | |
-| **0xC1** | Uploader stub | Bad data checksum | |
-| **0xC2** | Uploader stub | Bad block size | |
-| **0xC3** | Uploader stub | Invalid command | |
-| **0xC4** | Uploader stub | Failed SPI operation | |
-| **0xC5** | Uploader stub | Failed SPI unlock | |
-| **0xC6** | Uploader stub | Not in FLASH mode | |
-| **0xC7** | Uploader stub | Inflate error | |
-| **0xC8** | Uploader stub | Not enough data | |
-| **0xC9** | Uploader stub | Too much data | |
-| **0xFF** | Uploader stub | Command not implemented | |
+| **0xC0** | Updater stub | Bad data length | |
+| **0xC1** | Updater stub | Bad data checksum | |
+| **0xC2** | Updater stub | Bad block size | |
+| **0xC3** | Updater stub | Invalid command | |
+| **0xC4** | Updater stub | Failed SPI operation | |
+| **0xC5** | Updater stub | Failed SPI unlock | |
+| **0xC6** | Updater stub | Not in FLASH mode | |
+| **0xC7** | Updater stub | Inflate error | |
+| **0xC8** | Updater stub | Not enough data | |
+| **0xC9** | Updater stub | Too much data | |
+| **0xFF** | Updater stub | Command not implemented | |
+
 
