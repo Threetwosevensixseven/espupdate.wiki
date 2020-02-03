@@ -72,15 +72,15 @@ The Header Section consists of a **Fixed Header Section** followed by a **Variab
 
 | Field Name | No of Bytes | Status | Data Type | Value/Notes |
 |:-----------|:-----------:|:------:|:--------- |:----------- |
-| MagicID | 5 | Mandatory | Unterminated ASCII string | Always `NXESP` |
-| VariableHeaderLen | 2 | Mandatory | Unsigned Int16, little-endian | Length of Variable Header Section |
+| **MagicID** | 5 | Mandatory | Unterminated ASCII string | Always `NXESP` |
+| **VariableHeaderLen** | 2 | Mandatory | Unsigned Int16, little-endian | Length of **Variable Header Section** |
 
 #### Variable Header Section
 
 | Field Name | No of Bytes | Status | Data Type | Value/Notes |
 |:-----------|:-----------:|:------:|:--------- |:----------- |
-| VersionLen | 1 | Mandatory | Unsigned Int8 | Length of Version field |
-| Version | 0..10 | Optional| Unterminated ASCII string | e.g. `3.3.0.1` |
+| **VersionLen** | 1 | Mandatory | Unsigned Int8 | Length of **Version** field |
+| **Version** | 0..10 | Optional| Unterminated ASCII string | e.g. `3.3.0.1` |
 
 ### Block Section
 
