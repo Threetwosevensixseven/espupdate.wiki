@@ -13,7 +13,7 @@ At other times, a factory firmware is uploaded to the entire ESP flash memory, s
 
 `.espupdate`, however, compresses the factory firmware until it is around half the size, and appends a custom NXESP header. It does this to ease the burden of zlib decompression from the Next, and other retro computers. Other accommodations are also made, for example the header also containts progress percentage messages, to avoid the need for 32 bit division in the client.
 
-In the rest of this document, we will refer to these as NXESP files.
+In the rest of this document, we will refer to these compressed files with headers as NXESP files.
 
 
 
