@@ -33,5 +33,25 @@
 ## Error Codes
 
 The ESP ROM and updater stub uses error codes to signal problems to `.espupdate`. This table gives more information:
+| Error Code | Meaning | Suggestions/Notes |
+|:-----------|:----------- |:--------------- |
+| 0x05 | Received message is invalid | |
+| 0x06 | Failed to act on received message | |
+| 0x07 | Invalid CRC in message | |
+| 0x08 | flash write error | |
+| 0x09 | flash read error | |
+| 0x0A | flash read length error | |
+| 0x0B | Deflate error | |
+| 0xC0 | Bad data length | |
+| 0xC1 | Bad data checksum | |
+| 0xC2 | Bad block size | |
+| 0xC3 | Invalid command | |
+| 0xC4 | Failed SPI operation | |
+| 0xC5 | Failed SPI unlock | |
+| 0xC6 | Not in FLASH mode | |
+| 0xC7 | Inflate error | |
+| 0xC8 | Not enough data | |
+| 0xC9 | Too much data | |
+| 0xFF | Command not implemented | |
 
 
