@@ -86,4 +86,6 @@ The Header Section consists of a **Fixed Header Section** followed by a **Variab
 
 ### Data Section
 
+### Notes
 
+ASCII strings will be displayed in the [ZX Spectrum character set](https://en.wikipedia.org/wiki/ZX_Spectrum_character_set), which is almost identical to [ASCII](http://www.asciitable.com/) in the important ranges. We suggest you do not include characters which differ between ASCII and the ZX Spectrum character set. Client programs ported to other retro computers will need to translate strings to the Spectrum character set before displaying them.
