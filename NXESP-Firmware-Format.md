@@ -103,7 +103,7 @@ The 1MB uncompressed firmware is compressed into a size of **CompressedDataLen**
 | Field Name | No of Bytes | Status | Data Type | Value/Notes |
 |:-----------|:-----------:|:------:|:--------- |:----------- |
 | **BlockSize** | 2 | Mandatory | Unsigned Int16, little-endian | The amount of compressed data in this chunk. For every **Block Section** except the last, this will be **DataBlockLen**. For the last **Block Section**, it can be any value between 1 and **Block Section**. |
-| **BlockOffsetStr** | 8 | Mandatory | Unterminated string, Spectrum charset | The address offset this **Block Section** will be written too, as a hex string, e.g. "`00000000`". This values increases by **DataBlockLen** for every **Block Section**. Used to display progress messages in `.espupdate`. |
+| **BlockOffsetStr** | 8 | Mandatory | Unterminated string, Spectrum charset | The address offset this **Block Section** will be written too, as a hex string, e.g. "`00000000`". This value increases by **DataBlockLen** for every **Block Section**. Used to display progress messages in `.espupdate`. |
 | **PercentageStr** | 8 | Mandatory | Null-terminated string, Spectrum charset | Cumulative **BlockOffsetStr** as a percentage of **CompressedDataLen**, formatted to 7 chars with spaces and brackets. e.g. "` (4%)  `". Used to display progress messages in `.espupdate`. |
 
 ### Data Section
