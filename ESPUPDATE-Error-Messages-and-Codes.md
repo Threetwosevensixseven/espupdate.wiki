@@ -32,7 +32,7 @@
 
 ## Error Codes
 
-The ESP ROM and updater stub uses error codes to signal problems to `.espupdate`. This table explains what they mean, and gives some suggestions about resolving the problem:
+Both the ESP ROM and updater stub use error codes to signal problems to `.espupdate`. This table explains what the codes mean, and gives some suggestions about resolving the problem:
 
 | Error Code | Source | Meaning | Suggestions/Notes |
 |:-----------|:------ |:------- |:----------------- |
