@@ -5,7 +5,7 @@ The [Spectrum Next](https://www.specnext.com/about/) `.espupdate` dot command ha
 .espupdate
 ```
 
-However, you may often wish to update to a different or more recent firmware, or build your own firmware from source.
+However, you may often wish to update to a different or more recent firmware, or [build your own firmware from source](https://github.com/spugnut/esp-at/wiki/Set-up-ESP8266-build-environment-for-ESP01-and-SDK-3.x).
 
 Sometimes, firmwares are available in multiple files, each of which are loaded to separate addresses, selected and configured in other firmware update tools.
 
