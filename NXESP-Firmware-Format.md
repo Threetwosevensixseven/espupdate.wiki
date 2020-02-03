@@ -72,20 +72,27 @@ The Header Section consists of a **Fixed Header Section** followed by a **Variab
 
 | Field Name | No of Bytes | Status | Data Type | Value/Notes |
 |:-----------|:-----------:|:------:|:--------- |:----------- |
-| **MagicID** | 5 | Mandatory | Unterminated ASCII string | Always `NXESP` |
+| **MagicID** | 5 | Mandatory | Unterminated string, [Spectrum charset](https://en.wikipedia.org/wiki/ZX_Spectrum_character_set) | Always `NXESP` |
 | **VariableHeaderLen** | 2 | Mandatory | Unsigned Int16, little-endian | Length of **Variable Header Section** |
 
 #### Variable Header Section
 
 | Field Name | No of Bytes | Status | Data Type | Value/Notes |
 |:-----------|:-----------:|:------:|:--------- |:----------- |
-| **VersionLen** | 1 | Mandatory | Unsigned Int8 | Length of **Version** field |
-| **Version** | 0..10 | Optional| Unterminated ASCII string | e.g. `3.3.0.1` |
+| **VersionLen** | 1 | Mandatory | Unsigned Int8 | Length of **Version** field (0..10 max) |
+| **Version** | **VersionLen** | Optional | Unterminated string, Spectrum charset | e.g. `3.3.0.1` |
+| **FlashParams** | 2 | Mandatory | Unsigned Int16, big-endian | e.g. `0x0221` |
+| **MD5HashLen** | 1 | Mandatory |  Unsigned Int8 | Always `16` |
+| **MD5Hash** | **MD5HashLen** | **MD5HashLen** |  Byte array | e.g. `\x03\x19\x2f\x51 \x2d\x08\xb1\x4b \xe0\x6b\x74\xf9 \x8e\x10\x9e\xe0` |
 
 ### Block Section
 
 ### Data Section
 
 ### Notes
+#### Strings
+Strings will be displayed in `espupdate` using the [ZX Spectrum character set](https://en.wikipedia.org/wiki/ZX_Spectrum_character_set), which is almost identical to [ASCII](http://www.asciitable.com/) in the important ranges. We suggest you do not include characters which differ between ASCII and the ZX Spectrum character set. Client programs ported to other retro computers will need to translate strings to the Spectrum character set before displaying them.
 
-ASCII strings will be displayed in the [ZX Spectrum character set](https://en.wikipedia.org/wiki/ZX_Spectrum_character_set), which is almost identical to [ASCII](http://www.asciitable.com/) in the important ranges. We suggest you do not include characters which differ between ASCII and the ZX Spectrum character set. Client programs ported to other retro computers will need to translate strings to the Spectrum character set before displaying them.
+#### Flash Params
+**FlashParams** is a big-endian short integer constructed from the Flash Frequency, Flash Mode and Flash Size. For the ESP-01 these values are usually 26MHz, DIO and 32Mbits respectively, leading to a FlashParams value of `0x0221`. More information can be gleaned by reading the [`esptool.py`](https://github.com/Threetwosevensixseven/espupdate/blob/master/fw/ESP8266_FULL_V3.3_SPUGS/esptool.py) updater tool.
+                 
