@@ -88,8 +88,8 @@ The Header Section consists of a **Fixed Header Section** followed by a **Variab
 | **CompressedDataLen** | 4 | Mandatory |  Unsigned Int32, little-endian | Length of **Data Section**, e.g. `457535` |
 | **BlockSectionLen** | 1 | Mandatory |  Unsigned Int8 | Fixed length of every  **Block Section**, e.g. `18` |
 | **BlockSectionCount** | 2 | Mandatory |  Unsigned Int16, little-endian | The number of **Block Section**s, e.g. `28` |
-| **CompressedDataLenStrLen** | 1 | Mandatory |  Unsigned Int8 | The length of **CompressedDataLen** when represented as a decimal string, e.g. `6` |
-| **DataSectionLenStr** | **CompressedDataLenStrLen** | Mandatory |  Unterminated string, Spectrum charset | **CompressedDataLen** represented as a decimal string, e.g. "`457535`" |
+| **CompressedData LenStrLen** | 1 | Mandatory |  Unsigned Int8 | The length of **CompressedDataLen** when represented as a decimal string, e.g. `6` |
+| **DataSectionLenStr** | **CompressedData LenStrLen** | Mandatory |  Unterminated string, Spectrum charset | **CompressedDataLen** represented as a decimal string, e.g. "`457535`" |
 
 ### Block Section
 The 1MB uncompressed firmware is compressed into a size of **CompressedDataLen**. This is divided by **DataBlockLen** to give a number of data blocks (**BlockSectionCount**) necessary to upload the entire compressed firmware. There will be <**BlockSectionCount**> **Block Section**s, each in the following format, and each with the fixed length of **BlockSectionLen**.
@@ -101,6 +101,10 @@ The 1MB uncompressed firmware is compressed into a size of **CompressedDataLen**
 | **PercentageStr** | 8 | Mandatory | Null-terminated string, Spectrum charset | Cumulative **BlockOffsetStr** as a percentage of **CompressedDataLen**, formatted to 7 chars with spaces brackets. e.g. "` (4%)  `". Used to display progress messages in `.espupdate`. |
 
 ### Data Section
+
+| Field Name | No of Bytes | Status | Data Type | Value/Notes |
+|:-----------|:-----------:|:------:|:--------- |:----------- |
+| **CompressedData** | **CompressedDataLen** | Mandatory | Byte[] array | The 1MB factory firmware, compressed as a [zlib stream](https://en.wikipedia.org/wiki/Zlib#Encapsulation). The [`PackageFW.exe`](https://github.com/Threetwosevensixseven/espupdate/blob/master/build/PackageFW.exe) implementation is binary-compatible with Python's [`zlib.compress(data, 9)`](https://stackabuse.com/python-zlib-library-tutorial/) algorithm.  |
 
 ### Notes
 #### Strings
