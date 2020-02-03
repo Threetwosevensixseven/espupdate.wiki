@@ -6,7 +6,7 @@
 |:-----------|:----------- |:--------------- |
 | **4 Out of memory** | | |
 | **Arguments too long** | | |
-| **D BREAK - CONT repeats** | | |
+| **D BREAK - no repeat** | | |
 | **Error changing baud** | | |
 | **Error exiting write** | | |
 | **Error finalizing write** | | |
