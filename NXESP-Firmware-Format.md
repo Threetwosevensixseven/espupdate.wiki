@@ -85,11 +85,11 @@ The Header Section consists of a **Fixed Header Section** followed by a **Variab
 | **MD5HashLen** | 1 | Mandatory |  Unsigned Int8 | Always `16` |
 | **MD5Hash** | **MD5HashLen** | Mandatory |  Byte[16] array | e.g. `\x03\x19\x2f\x51 \x2d\x08\xb1\x4b \xe0\x6b\x74\xf9 \x8e\x10\x9e\xe0` |
 | **DataBlockLen** | 2 | Mandatory |  Unsigned Int16, little-endian | Maximum of, and typically `16384` (16KB) |
-| **CompressedDataLen** | 4 | Mandatory |  Unsigned Int32, little-endian | Length of **Data Section**, e.g. `457535` |
+| **Compressed DataLen** | 4 | Mandatory |  Unsigned Int32, little-endian | Length of **Data Section**, e.g. `457535` |
 | **BlockSectionLen** | 1 | Mandatory |  Unsigned Int8 | Fixed length of every  **Block Section**, e.g. `18` |
 | **BlockSectionCount** | 2 | Mandatory |  Unsigned Int16, little-endian | The number of **Block Section**s, e.g. `28` |
-| **CompressedData LenStrLen** | 1 | Mandatory |  Unsigned Int8 | The length of **CompressedDataLen** when represented as a decimal string, e.g. `6` |
-| **DataSectionLenStr** | **CompressedData LenStrLen** | Mandatory |  Unterminated string, Spectrum charset | **CompressedDataLen** represented as a decimal string, e.g. "`457535`" |
+| **Compressed DataLen StrLen** | 1 | Mandatory |  Unsigned Int8 | The length of **CompressedDataLen** when represented as a decimal string, e.g. `6` |
+| **DataSectionLenStr** | **Compressed DataLen StrLen** | Mandatory |  Unterminated string, Spectrum charset | **CompressedDataLen** represented as a decimal string, e.g. "`457535`" |
 
 ### Block Section
 The 1MB uncompressed firmware is compressed into a size of **CompressedDataLen**. This is divided by **DataBlockLen** to give a number of data blocks (**BlockSectionCount**) necessary to upload the entire compressed firmware. There will be <**BlockSectionCount**> **Block Section**s, each in the following format, and each with the fixed length of **BlockSectionLen**.
