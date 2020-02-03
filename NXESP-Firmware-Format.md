@@ -1,0 +1,50 @@
+## Introduction
+The [Spectrum Next](https://www.specnext.com/about/) `.espupdate` dot command has a built-in default firmware ([v3.3.0.1](https://github.com/Threetwosevensixseven/espupdate/blob/master/fw/ESP8266_FULL_V3.3_SPUGS/ESP8266_FULL_V3.3_SPUGS.nxesp)), which you can use simply by typing the following at the NextBASIC prompt:
+
+```
+.espupdate
+```
+
+However, you may often wish to update to a different or more recent firmware, or build your own firmware from source.
+
+Sometimes, firmwares are available in multiple files, each of which are loaded to separate addresses, selected and configured in other firmware update tools.
+
+At other times, a factory firmware is uploaded to the entire ESP flash memory, starting at address `0x00000000`. For the [ESP-01](https://en.wikipedia.org/wiki/ESP8266) modules supported by the Next and `.espupdate`, factory firmware files are always exactly 1MB in size.
+
+`.espupdate`, however, compresses the factory firmware until it is around half the size, and appends a custom NXESP header. In the rest of this document, we will refer to these as NXESP files.
+
+## Creating an NXESP file from a Factory Firmware File
+A custom tool, `PackageFW.exe`, is provided to turn a factory firmware file into a an NXESP file. Currently the tool only runs on 32-bit and 64-bit versions of Windows, with the [.NET Framework 4.7.2](https://dotnet.microsoft.com/download/dotnet-framework/net472) installed. For linux and MacOS users, an alternative tool will be provided later.
+
+Download the four files [`PackageFW.exe`](https://github.com/Threetwosevensixseven/espupdate/raw/master/build/PackageFW.exe), [`zlibnet.dll`](https://github.com/Threetwosevensixseven/espupdate/raw/master/build/zlibnet.dll), [`zlib32.dll`](https://github.com/Threetwosevensixseven/espupdate/raw/master/build/zlib32.dll) and [`zlib64.dll`](https://github.com/Threetwosevensixseven/espupdate/raw/master/build/zlib64.dll) into a directory. From the command line, change to this directory, and type:
+
+```
+path\to\factory_firmware.bin path\to\firmware\to\be\created.nxesp -f=0x0221 -v=<VersionNo> -b=16384
+```
+
+Where the first argument is the 1MB factory firmware file, the second argument is the NXESP file you wish to create, and `<VersionNo>` is a version string such as `3.3.0.1'. Paths can be absolute, or relative to the current directory, and must be quoted if they contain spaces. For example:
+
+```
+"c:\My ESP\factory_3.3.0.1.bin" ..\FW\nxesp_3.3.0.1.nxesp -f=0x0221 -v=3.3.0.1 -b=16384
+```
+
+The tool will output information similar to this:
+
+```
+Packaging ESP factory firmware into NXESP format...
+Running in interactive mode
+Flash params: 0x0221
+Version: 3.3.0.1
+Block size: 0x4000
+MD5 Hash: 03192f512d08b14be06b74f98e109ee0
+Input firmware: 1048576 bytes
+Converting to NXESP format...
+Appending header: 554 bytes
+Appending firmware: 457535 bytes
+Output file: 458089 bytes
+Writing output file...
+```
+
+## Using an NXESP File With `.espupdate`
+
+
