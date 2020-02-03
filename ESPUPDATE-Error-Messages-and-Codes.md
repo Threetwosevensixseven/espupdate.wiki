@@ -1,6 +1,6 @@
 ## Error Messages
 
-`.espupdate` can return a variety of BASIC error reports. This table explains what they mean, and gives suggestions about resolving the problem:
+`.espupdate` can return a variety of [BASIC error reports](http://www.worldofspectrum.org/ZXBasicManual/zxmanappb.html). This table explains what they mean, and gives suggestions about resolving the problem:
 
 | Error Report | Meaning | Suggestions/Notes |
 |:-----------|:----------- |:--------------- |
