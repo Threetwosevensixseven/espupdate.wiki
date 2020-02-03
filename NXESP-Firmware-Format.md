@@ -83,7 +83,8 @@ The Header Section consists of a **Fixed Header Section** followed by a **Variab
 | **Version** | **VersionLen** | Optional | Unterminated string, Spectrum charset | e.g. `3.3.0.1` |
 | **FlashParams** | 2 | Mandatory | Unsigned Int16, big-endian | e.g. `0x0221` |
 | **MD5HashLen** | 1 | Mandatory |  Unsigned Int8 | Always `16` |
-| **MD5Hash** | **MD5HashLen** | **MD5HashLen** |  Byte array | e.g. `\x03\x19\x2f\x51 \x2d\x08\xb1\x4b \xe0\x6b\x74\xf9 \x8e\x10\x9e\xe0` |
+| **MD5Hash** | **MD5HashLen** | Mandatory |  Byte[16] array | e.g. `\x03\x19\x2f\x51 \x2d\x08\xb1\x4b \xe0\x6b\x74\xf9 \x8e\x10\x9e\xe0` |
+| **DataBlockLen** | 2 | Mandatory |  Unsigned Int16, little-endian | Maximum of, and typically `16384` (16KB) |
 
 ### Block Section
 
@@ -95,4 +96,6 @@ Strings will be displayed in `espupdate` using the [ZX Spectrum character set](h
 
 #### Flash Params
 **FlashParams** is a big-endian short integer constructed from the Flash Frequency, Flash Mode and Flash Size. For the ESP-01 these values are usually 26MHz, DIO and 32Mbits respectively, leading to a FlashParams value of `0x0221`. More information can be gleaned by reading the [`esptool.py`](https://github.com/Threetwosevensixseven/espupdate/blob/master/fw/ESP8266_FULL_V3.3_SPUGS/esptool.py) updater tool.
-                 
+
+**DataBlockLen**
+`.espupdate` and [`esptool.py`](https://github.com/Threetwosevensixseven/espupdate/blob/master/fw/ESP8266_FULL_V3.3_SPUGS/esptool.py) update compressed data to the ESP flash in chunks. Due to the Z80 architecture and perhaps the ESP architecture, it is convenient to do this using a maximum chunk size of 16KB. `.espupdate` will support smaller sizes, but there is no good reason for doing so.         
