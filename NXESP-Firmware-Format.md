@@ -19,13 +19,15 @@ A custom tool, `PackageFW.exe`, is provided to turn a factory firmware file into
 Download the four files [`PackageFW.exe`](https://github.com/Threetwosevensixseven/espupdate/raw/master/build/PackageFW.exe), [`zlibnet.dll`](https://github.com/Threetwosevensixseven/espupdate/raw/master/build/zlibnet.dll), [`zlib32.dll`](https://github.com/Threetwosevensixseven/espupdate/raw/master/build/zlib32.dll) and [`zlib64.dll`](https://github.com/Threetwosevensixseven/espupdate/raw/master/build/zlib64.dll) into a directory. From the command line, change to this directory, and type:
 
 ```
-PackageFW.exe path\to\factory_firmware.bin path\to\firmware\to\be\created.nxesp -f=0x0221 -v=<VersionNo> -b=16384
+PackageFW.exe path\to\factory_firmware.bin path\to\firmware\to\be\created.nxesp 
+  -f=0x0221 -v=<VersionNo> -b=16384
 ```
 
 Where the first argument is the 1MB factory firmware file, the second argument is the NXESP file you wish to create, and `<VersionNo>` is a version string such as `3.3.0.1`. Paths can be absolute, or relative to the current directory, and must be quoted if they contain spaces. For example:
 
 ```
-PackageFW.exe "c:\My ESP\factory_3.3.0.1.bin" ..\FW\nxesp_3.3.0.1.nxesp -f=0x0221 -v=3.3.0.1 -b=16384
+PackageFW.exe "c:\My ESP\factory_3.3.0.1.bin" ..\FW\nxesp_3.3.0.1.nxesp 
+  -f=0x0221 -v=3.3.0.1 -b=16384
 ```
 
 The tool will output information similar to this:
