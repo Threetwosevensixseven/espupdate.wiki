@@ -1,6 +1,6 @@
 ## Error Messages
 
-`.espupdate` can return a variety of [BASIC error reports](http://www.worldofspectrum.org/ZXBasicManual/zxmanappb.html). This table explains what they mean, and gives some suggestions about resolving the problem:
+`.espupdate` can return a variety of [BASIC error reports](http://www.worldofspectrum.org/ZXBasicManual/zxmanappb.html). Some of them are fairly self-explanatory, but please [raise an issue ticket](https://github.com/Threetwosevensixseven/espupdate/issues) if you encounter one.
 
 | Error Report | Meaning | Suggestions/Notes |
 |:-----------|:----------- |:--------------- |
