@@ -32,7 +32,7 @@
 
 ## Error Codes
 
-Both the ESP ROM and updater stub use error codes to signal problems to `.espupdate`. This table explains what the codes mean, and gives some suggestions about resolving the problem:
+Both the ESP ROM and [updater stub](https://github.com/espressif/esptool/tree/master/flasher_stub) use error codes to signal problems to `.espupdate`. This table explains what the codes mean, and gives some suggestions about resolving the problem:
 
 | Error Code | Source | Meaning | Suggestions/Notes |
 |:-----------|:------ |:------- |:----------------- |
