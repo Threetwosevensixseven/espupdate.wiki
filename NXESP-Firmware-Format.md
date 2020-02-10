@@ -9,28 +9,28 @@ However, you may often wish to update to a different or more recent firmware, or
 
 Sometimes, firmwares are available in multiple files, each of which are loaded to separate addresses, selected and configured in other firmware update tools.
 
-At other times, a factory firmware is uploaded to the entire ESP flash memory, starting at address `0x00000000`. For the [ESP-01](https://en.wikipedia.org/wiki/ESP8266) modules supported by the Next and `.espupdate`, factory firmware files are always exactly 1MB in size.
+At other times, a factory firmware is uploaded to the entire ESP flash memory, starting at address `0x00000000`. For the [ESP-01](https://en.wikipedia.org/wiki/ESP8266) modules supported by the Next and `.espupdate`, factory firmware files are always exactly 1MB in size. The file format is described in detail [here](https://github.com/espressif/esptool/wiki/Firmware-Image-Format).
 
 `.espupdate`, however, compresses the factory firmware until it is around half the size, and appends a custom NXESP header. It does this to ease the burden of zlib compression on the Next, and other retro computers. Other accommodations are also made, for example the header also containts progress percentage messages, to avoid the need for 32 bit division in the client.
 
-In the rest of this document, we will refer to these compressed files with headers as NXESP files.
+In the rest of this document, we will refer to these compressed files with headers as NXESP files. By convention, they always have an `.esp` file extension, and can be loaded from the NextZXOS browser on the Spectrum Next.
 
 
 
 ## Creating an NXESP file from a Factory Firmware File
-A custom tool, `PackageFW.exe`, is provided to turn a factory firmware file into a an NXESP file. Currently the tool only runs on 32-bit and 64-bit versions of Windows, with the [.NET Framework 4.7.2](https://dotnet.microsoft.com/download/dotnet-framework/net472) installed. For linux and MacOS users, an alternative tool will be provided later.
+A custom tool, `PackageFW.exe`, is provided to turn a factory firmware file into an NXESP file. Currently the tool only runs on 32-bit and 64-bit versions of Windows, with the [.NET Framework 4.7.2](https://dotnet.microsoft.com/download/dotnet-framework/net472) installed. For linux and MacOS users, an alternative tool will be provided later.
 
 Download the four files [`PackageFW.exe`](https://github.com/Threetwosevensixseven/espupdate/raw/master/build/PackageFW.exe), [`zlibnet.dll`](https://github.com/Threetwosevensixseven/espupdate/raw/master/build/zlibnet.dll), [`zlib32.dll`](https://github.com/Threetwosevensixseven/espupdate/raw/master/build/zlib32.dll) and [`zlib64.dll`](https://github.com/Threetwosevensixseven/espupdate/raw/master/build/zlib64.dll) into a directory. From the command line, change to this directory, and type:
 
 ```
-PackageFW.exe path\to\factory_firmware.bin path\to\firmware\to\be\created.nxesp 
+PackageFW.exe path\to\factory_firmware.bin path\to\firmware\to\be\created.esp 
   -f=0x0221 -v=<VersionNo> -b=16384
 ```
 
 Where the first argument is the 1MB factory firmware file, the second argument is the NXESP file you wish to create, and `<VersionNo>` is a version string such as `3.3.0.1`. Paths can be absolute, or relative to the current directory, and must be quoted if they contain spaces. For example:
 
 ```
-PackageFW.exe "c:\My ESP\factory_3.3.0.1.bin" ..\FW\nxesp_3.3.0.1.nxesp 
+PackageFW.exe "c:\My ESP\factory_3.3.0.1.bin" ..\FW\nxesp_3.3.0.1.esp 
   -f=0x0221 -v=3.3.0.1 -b=16384
 ```
 
@@ -55,7 +55,7 @@ Writing output file...
 Updating your ESP with an NXESP file is easy. Copy the NXESP file anywhere on your Next's SD card, and type the following:
 
 ```
-.espupdate "path/to/nxesp_file.nxesp"
+.espupdate "path/to/nxesp_file.esp"
 ```
 
 The path and filename only needs to be enclosed in double quotes if it contains any spaces.  Paths can be absolute (on any drive) or relative. If the NXESP file is in your SD card's current working directory, you only need to specify the filename, not the path. As an example:
