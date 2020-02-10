@@ -15,8 +15,6 @@ At other times, a factory firmware is uploaded to the entire ESP flash memory, s
 
 In the rest of this document, we will refer to these compressed files with headers as NXESP files. By convention, they always have an `.esp` file extension, and can be loaded from the NextZXOS browser on the Spectrum Next.
 
-
-
 ## Creating an NXESP file from a Factory Firmware File
 A custom tool, `PackageFW.exe`, is provided to turn a factory firmware file into an NXESP file. Currently the tool only runs on 32-bit and 64-bit versions of Windows, with the [.NET Framework 4.7.2](https://dotnet.microsoft.com/download/dotnet-framework/net472) installed. For linux and MacOS users, an alternative tool will be provided later.
 
@@ -50,6 +48,9 @@ Appending firmware: 457535 bytes
 Output file: 458089 bytes
 Writing output file...
 ```
+
+## Using an NXESP Files from the NextZXOS Browser
+By convention, NXESP files always have an `.esp` file extension. Copy your chosen file onto the Next SD card, and navigate to the directory containing it in the NextZXOS Browser. Select the file, and hit the `ENTER` key. `.espupdate` will launch with the NXESP ready to update.
 
 ## Using an NXESP File With `.espupdate`
 Updating your ESP with an NXESP file is easy. Copy the NXESP file anywhere on your Next's SD card, and type the following:
