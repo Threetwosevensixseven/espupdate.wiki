@@ -111,7 +111,7 @@ The 1MB uncompressed firmware is compressed into a size of **CompressedDataLen**
 
 | Field Name | No of Bytes | Status | Data Type | Value/Notes |
 |:-----------|:-----------:|:------:|:--------- |:----------- |
-| **CompressedData** | **CompressedDataLen** | Mandatory | Byte[] array | The 1MB factory firmware, compressed as a [zlib stream](https://en.wikipedia.org/wiki/Zlib#Encapsulation). The [`PackageFW.exe`](https://github.com/Threetwosevensixseven/espupdate/blob/master/build/PackageFW.exe) implementation is binary-compatible with Python's [`zlib.compress(data, 9)`](https://stackabuse.com/python-zlib-library-tutorial/) algorithm.  |
+| **CompressedData** | **CompressedDataLen** | Mandatory | Byte[] array | The 1MB [factory firmware](https://github.com/espressif/esptool/wiki/Firmware-Image-Format), compressed as a [zlib stream](https://en.wikipedia.org/wiki/Zlib#Encapsulation). The [`PackageFW.exe`](https://github.com/Threetwosevensixseven/espupdate/blob/master/build/PackageFW.exe) implementation is binary-compatible with Python's [`zlib.compress(data, 9)`](https://stackabuse.com/python-zlib-library-tutorial/) algorithm.  |
 
 ### Notes
 #### Strings
