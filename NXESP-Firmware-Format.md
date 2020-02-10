@@ -49,8 +49,8 @@ Output file: 458089 bytes
 Writing output file...
 ```
 
-## Using an NXESP Files from the NextZXOS Browser
-By convention, NXESP files always have an `.esp` file extension. Copy your chosen file onto the Next SD card, and navigate to the directory containing it in the NextZXOS Browser. Select the file, and hit the `ENTER` key. `.espupdate` will launch with the NXESP ready to update.
+## Using an NXESP File from the NextZXOS Browser
+By convention, NXESP files always have an `.esp` file extension. Copy the NXESP file anywhere on your Next's SD card, and navigate to the directory containing it in the NextZXOS Browser. Select the file, and press the `ENTER` key. `.espupdate` will launch with the NXESP ready to update.
 
 ## Using an NXESP File With `.espupdate`
 Updating your ESP with an NXESP file is easy. Copy the NXESP file anywhere on your Next's SD card, and type the following:
