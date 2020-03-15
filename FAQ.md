@@ -1,4 +1,4 @@
-# What is ESP Update?
+## What is ESP Update?
 ESP Update is an ESP8266-01 in-circuit firmware updater for the ZX Spectrum Next™.
 
 ## How do I update the ESP-01 firmware from my Next?
