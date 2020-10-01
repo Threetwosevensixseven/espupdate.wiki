@@ -16,6 +16,7 @@ ESP Update can update ESP firmwares packaged in the [NXESP format](https://githu
 | Vendor    | OS          | SDK Version | AT Version | Firmware File | Notes |
 | --------- |:-----------:|:-----------:|:----------:|:-------------:| ----- |
 | Espressif | NONOS       | 1.5.4       | 1.1.0.0    | [Download](https://github.com/Threetwosevensixseven/espupdate/raw/master/fw/ESP8266_FULL_V3.3_SPUGS/NONOS_v154_1100/NONOS_v154_1100.esp) |
+| Espressif | NONOS       | 1.5.4.1      | 1.2.0.0    | Not Yet Available  | Official Kickstarter 1 version |
 | Espressif | NONOS       | 2.0.0       | 1.3.0.0    | [Download](https://github.com/Threetwosevensixseven/espupdate/raw/master/fw/ESP8266_FULL_V3.3_SPUGS/NONOS_v200_1300/NONOS_v200_1300.esp) |
 | Espressif | NONOS       | 2.2.1       | 1.6.2.0    | [Download](https://github.com/Threetwosevensixseven/espupdate/raw/master/fw/ESP8266_FULL_V3.3_SPUGS/NONOS_v221_1620/NONOS_v221_1620.esp) | Recommended |
 | Espressif | RTOS        | 3.3.0       | 2.1.0.0    | [Download](https://github.com/Threetwosevensixseven/espupdate/raw/master/fw/ESP8266_FULL_V3.3_SPUGS/RTOS_v330_2100/RTOS_v330_2100.esp) |
