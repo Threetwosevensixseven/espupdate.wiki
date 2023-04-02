@@ -4,4 +4,4 @@ However, updating the firmware must be done with the low-level serial SLIP proto
 
 Documentation for `esptool.py` can be found [here](https://docs.espressif.com/projects/esptool/en/latest/esp8266/esptool/index.html).
 
-`.espupdate` uploads a [stub loader](https://docs.espressif.com/projects/esptool/en/latest/esp8266/esptool/flasher-stub.html#stub) to work around bugs and limitations in the ESP's ROM bootloader.
+`.espupdate` uses the [stub loader](https://docs.espressif.com/projects/esptool/en/latest/esp8266/esptool/flasher-stub.html#stub) to work around bugs and limitations in the ESP's ROM bootloader.
